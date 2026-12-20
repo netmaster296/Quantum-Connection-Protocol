@@ -149,13 +149,10 @@ class DecoyProtocol:
             E_mu:  QBER for signal pulses.
             E_nu:  QBER for decoy pulses.
 
-        The key formulas (Lo, Ma, Chen, PRL 94, 2005):
+        The key formulas (Lo, Ma, Chen, PRL 94, 2005; Ma et al., PRA 72, 2005):
 
-          Y_1 >= (mu / (mu*nu - nu^2)) * (Q_nu*e^nu - Q_vac*e^0*(nu^2/mu^2)
-                  - (mu^2 - nu^2)/(mu^2) * Q_vac)
-
-        Simplified lower bound used here:
-          Y_1 >= (mu/(mu-nu)) * (Q_nu*e^nu - (nu^2/mu^2)*Q_mu*e^mu)
+          Y_1 >= (mu / (mu*nu - nu^2)) * (Q_nu*e^nu - Q_mu*e^mu*(nu^2/mu^2)
+                  - ((mu^2 - nu^2) / mu^2) * Y_0)
 
           e_1 <= (E_nu*Q_nu*e^nu - e_0*Y_0) / (Y_1 * nu)
         """
@@ -169,10 +166,10 @@ class DecoyProtocol:
         Y_0 = max(Q_vac, 1e-12)
         e_0 = 0.5  # Dark counts are random
 
-        # Lower bound on single-photon yield Y_1
+        # Lower bound on single-photon yield Y_1 (Lo-Ma-Chen vacuum + weak decoy)
         Y_1_lower = max(
             (mu / (mu * nu - nu ** 2)) *
-            (Q_nu * e_nu - Q_vac * (nu ** 2 / mu ** 2) * e_mu
+            (Q_nu * e_nu - Q_mu * (nu ** 2 / mu ** 2) * e_mu
              - ((mu ** 2 - nu ** 2) / mu ** 2) * Y_0),
             0.0,
         )

@@ -1,5 +1,5 @@
 """
-BB84 Quantum Key Distribution — Production-Grade Connection Protocol.
+BB84 Quantum Key Distribution — Simulation Framework.
 
 This module implements a complete BB84 QKD pipeline with:
 
@@ -104,7 +104,7 @@ class QKDStats:
 
 class QuantumConnectionProtocol:
     """
-    Production-grade BB84 Quantum Key Distribution protocol.
+    BB84 Quantum Key Distribution simulation protocol (educational/research POC).
 
     Args:
         key_length:      Desired final key length in bits (>= 64).

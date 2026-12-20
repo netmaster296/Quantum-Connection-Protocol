@@ -115,7 +115,7 @@ def _run_single(args) -> None:
 
     # Banner
     print("=" * 66)
-    print("  BB84 Quantum Key Distribution — Production Demo")
+    print("  BB84 Quantum Key Distribution — Simulation Demo")
     print("=" * 66)
     print(f"  Key length       : {args.key_length} bits")
     if channel:
